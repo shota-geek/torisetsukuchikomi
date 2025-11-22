@@ -68,6 +68,6 @@ end
 gem "kaminari"
 gem "dotenv-rails"
 gem "activestorage-cloudinary-service"
-gem "carrierwave", '~> 2.2', '>= 2.2.1'
+gem "carrierwave", '~> 3.1'
 gem "cloudinary"
 gem "sass-rails"
