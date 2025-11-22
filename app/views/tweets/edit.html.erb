@@ -1,0 +1,18 @@
+<h1>トリセツ口コミ共有サイト</h1>
+<h3>口コミ投稿ページ</h3>
+<%= form_for @tweet do |f| %>
+
+  <div class="field">
+    <%= f.label :kata %>
+    <%= f.text_field :kata, :size => 30 %>
+  </div>
+
+  <div class="field">
+    <%= f.label :body  %>
+    <%= f.text_area :body, :size => "30x2" %>
+  </div>
+
+  <%= f.submit "投稿する" %>
+<% end %>
+<%= link_to "口コミ一覧に戻る", tweet_path %>
+<%= link_to "トップページへ", statics_path %>

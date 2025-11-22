@@ -1,0 +1,38 @@
+<h1>トリセツ口コミ共有サイト</h1>
+<h3>口コミ投稿ページ</h3>
+<%= form_for @tweet do |f| %>
+
+  <div class='form-group'>
+      <%= f.collection_check_boxes(:tag_ids, Tag.all, :id, :name) do |tag| %>
+          <div class='form-check'>
+              <%= tag.label class: 'form-check-label' do %>
+                  <%= tag.check_box class: 'form-check-input' %>
+                  <%= tag.text %>
+              <% end %>
+          </div>
+      <% end %>
+  </div>
+
+  <div class="field">
+    <%= f.label :kata %>
+    <%= f.text_field :kata, :size => 30 %>
+  </div>
+
+  <div class="field">
+    <%= f.label :body  %>
+    <%= f.text_area :body, :size => "30x2" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :image %>
+    <%= f.file_field :image %>
+  </div>
+
+  <%= f.label :video %>
+    <%= f.file_field :video %>
+  </div>  
+
+  <%= f.submit "投稿する" %>
+<% end %>
+<%= link_to "口コミ一覧に戻る", tweets_path %>
+<%= link_to "トップページへ", statics_path %>

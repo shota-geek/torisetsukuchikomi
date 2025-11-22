@@ -1,0 +1,57 @@
+<h1>トリセツ口コミ共有サイト</h1>
+<h3>口コミ詳細</h3>
+
+<% @tweet.tags.each do |tag| %>
+    <span><%= tag.name %></span>
+<% end %>
+
+<div class="tweet">
+  <p><%= @tweet.kata %></p>
+  <p><%= @tweet.body %></p>
+  <p><%= @tweet.created_at %></p>
+<% if user_signed_in? %>
+    <% if current_user.already_liked?(@tweet) %>
+      <%= link_to tweet_like_path(id: @tweet.id, tweet_id: @tweet.id), data: { turbo_method: :delete } do %>
+          <p>いいねを取り消す</p><%= @tweet.likes.count %>
+          <i class="far fa-heart"></i><%= @tweet.likes.count %>
+      <% end %>
+    <% else %>
+      <%= link_to tweet_likes_path(id: @tweet.id, tweet_id: @tweet.id), data: { turbo_method: :post }  do %>
+          <p>いいね</p><%= @tweet.likes.count %>
+          <i class="far fa-heart"></i><%= @tweet.likes.count %>                   
+      <% end %>
+    <% end %>
+<% else %>
+    <p>いいねの数 = </p><%= @tweet.likes.count %>
+    <i class="far fa-heart"></i><%= @tweet.likes.count %>    
+<% end %>
+  <p><%= link_to "編集する", edit_tweet_path(@tweet.id) %></p>      
+</div>
+
+<h2>いいねしたユーザー</h2>
+<% @tweet.liked_users.each do |user| %>
+  <li><%= user.email %></li>
+<% end %>
+
+<div class="comment-wrapper">
+  <p>コメント一覧</p>
+  <% @comments.each do |c| %>
+    <div>
+      <%= c.user.email unless c.user.blank? %>
+      <br>
+      <%= c.content %>
+    </div>
+      <br>
+  <% end %>
+
+  <% if user_signed_in? %>
+    <%= form_with(model: [@tweet, @comment], local: true) do |f| %>
+      <%= f.text_area :content %>
+      <%= button_tag type: "submit" do %>
+        <i class="far fa-comments"></i> コメントする
+      <% end %>
+    <% end %>
+  <% end %>
+</div>
+
+<%= link_to "口コミ一覧に戻る", tweets_path %>

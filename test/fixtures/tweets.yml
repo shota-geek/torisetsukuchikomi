@@ -1,0 +1,9 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  kata: MyString
+  body: MyText
+
+two:
+  kata: MyString
+  body: MyText
